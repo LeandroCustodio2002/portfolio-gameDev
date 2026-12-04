@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import GlobeCanvas from "@/components/Globe/GlobeCanvas";
 import SelectScreenSongPlayer from "@/components/Sfx/selectScreen";
 import Background from "@/components/Background/Background";
@@ -22,6 +22,18 @@ export default function Home() {
   const [activeSlotPos, setActiveSlotPos] = useState<[number, number, number] | null>(null);
 
   const leaveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  // celular/tablet não tem hover: o toque faz o papel dele
+  const [isTouch, setIsTouch] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia("(hover: none)");
+    const update = () => setIsTouch(query.matches);
+
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
 
   const handleHover = (
     project: Project,
@@ -68,7 +80,7 @@ export default function Home() {
       <main
         style={{
           width: "100vw",
-          height: "100vh",
+          height: "100dvh",
           background: "#000814",
           overflow: "hidden",
         }}
@@ -85,6 +97,8 @@ export default function Home() {
           projects={projects}
           onHover={handleHover}
           onLeave={handleLeave}
+          onSelect={isTouch ? handleHover : undefined}
+          activeProjectId={activeProject?.id}
           activeSlotPos={activeSlotPos}
         />
 

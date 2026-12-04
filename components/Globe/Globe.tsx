@@ -9,9 +9,11 @@ type Props = {
   projects: Project[];
   onHover: (project: Project, localPos: [number, number, number]) => void;
   onLeave: () => void;
+  onSelect?: (project: Project, localPos: [number, number, number]) => void;
+  activeProjectId?: string;
 };
 
-export default function Globe({ projects, onHover, onLeave }: Props) {
+export default function Globe({ projects, onHover, onLeave, onSelect, activeProjectId }: Props) {
   const globeRef = useRef<THREE.Group>(null);
 
   const rows = [4, 6, 6, 6, 6, 4];
@@ -102,6 +104,8 @@ export default function Globe({ projects, onHover, onLeave }: Props) {
           project={projects[index]}
           onHover={onHover}
           onLeave={onLeave}
+          onSelect={onSelect}
+          active={!!projects[index] && projects[index].id === activeProjectId}
         />
       ))}
     </group>

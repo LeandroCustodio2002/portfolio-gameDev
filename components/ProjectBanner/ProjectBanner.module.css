@@ -32,3 +32,28 @@
     font-weight: bold;
     font-style: italic;
 }
+/* tela em pé: mesma faixa, em escala da largura da tela */
+@media (orientation: portrait) {
+    .banner {
+        left: -10vw;
+        bottom: 10dvh;
+
+        width: min(100vw, 700px);
+        height: min(8.5vw, 60px);
+
+        font-size: min(8.5vw, 60px);
+    }
+}
+
+/* celular deitado: pouca altura */
+@media (orientation: landscape) and (max-height: 500px) {
+    .banner {
+        left: -70px;
+        bottom: 8vh;
+
+        width: 400px;
+        height: 36px;
+
+        font-size: 34px;
+    }
+}

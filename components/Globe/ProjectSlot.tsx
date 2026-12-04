@@ -16,6 +16,9 @@ type ProjectSlotProps = {
   project?: Project;
   onHover?: (project: Project, localPos: [number, number, number]) => void;
   onLeave?: () => void;
+  // telas de toque: seleciona no primeiro toque em vez de abrir o link
+  onSelect?: (project: Project, localPos: [number, number, number]) => void;
+  active?: boolean;
 };
 
 class TextureErrorBoundary extends Component<
@@ -169,10 +172,24 @@ export default function ProjectSlot({
   project,
   onHover,
   onLeave,
+  onSelect,
+  active = false,
 }: ProjectSlotProps) {
   const [hovered, setHovered] = useState(false);
 
-  const handlers = project
+  const handlers = project && onSelect
+    ? {
+        onClick: (e: THREE.Event) => {
+          (e as unknown as MouseEvent).stopPropagation?.();
+          if (active) {
+            window.open(project.url, "_blank");
+            return;
+          }
+          playHoverSfx();
+          onSelect(project, position);
+        },
+      }
+    : project
     ? {
         onPointerEnter: (e: THREE.Event) => {
           (e as unknown as PointerEvent).stopPropagation?.();
@@ -214,7 +231,7 @@ export default function ProjectSlot({
         </TextureErrorBoundary>
       )}
 
-      {hovered && <OrbitingBalls widthScale={widthScale} />}
+      {(hovered || active) && <OrbitingBalls widthScale={widthScale} />}
     </group>
   );
 }

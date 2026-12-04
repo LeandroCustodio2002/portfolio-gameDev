@@ -37,3 +37,24 @@
 
   transform-origin: left center;
 }
+/* tela em pé: retrato menor, embaixo do globo */
+@media (orientation: portrait) {
+  .portrait {
+    left: 6vw;
+    bottom: 14dvh;
+
+    width: min(30dvh, 60vw);
+    height: min(34dvh, 68vw);
+  }
+}
+
+/* celular deitado: pouca altura */
+@media (orientation: landscape) and (max-height: 500px) {
+  .portrait {
+    left: 8vh;
+    bottom: 14vh;
+
+    width: 62vh;
+    height: 72vh;
+  }
+}
